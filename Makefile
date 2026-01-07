@@ -36,3 +36,6 @@ fclean: clean
 	${RM} ${OBJ}
 
 re: fclean all
+
+debug:: CFLAGS += -fsanitize=address -g3
+debug:: re

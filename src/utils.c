@@ -14,7 +14,7 @@ char * ft_strchr(const char * s, char c) {
     if (!*s) {
         return NULL;
     }
-    return s;
+    return (char *)s;
 }
 
 size_t ft_strlen(const char * s) {
@@ -24,9 +24,9 @@ size_t ft_strlen(const char * s) {
 }
 
 
-void ft_memset(void *s, char c, int n) {
+void ft_memset(void *s, char c, size_t n) {
     size_t i = 0;
     while (i < n) {
-        (char *)s[i] = c;
+        ((char *)s)[i++] = c;
     }
 }
