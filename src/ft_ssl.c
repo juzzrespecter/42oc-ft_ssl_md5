@@ -83,20 +83,21 @@ static void digest_stdin(t_options *opts) {
         0x98CBADFE,
         0x13DCE476
     };
-    int b = 1;
-    int len = 0;
+    int    b = 1;
+    size_t len = 0;
 
+    ft_memset(rd_buffer, 0, 32768);
     while (b > 0) {
-        ft_memset(rd_buffer, 0, 32768);
         b = read(STDIN_FILENO, rd_buffer, 32768);
         if (b < 0) {
             perror("ft_ssl: ");
             break ;
         }
         exec_option[opts->mode](rd_buffer, (char *)output);
-        len += b;
+        len += (size_t)b;
+        ft_memset(rd_buffer, 0, 32768);
     }
-    len += b;
+    len += (size_t)b;
     printsum(0, (char *)output, opts->flags);
 //    int rd_buffer_bla = rd_buffer[b];
 //    rd_buffer_bla = rd_buffer_bla & (1 << (b * 8));
@@ -157,7 +158,7 @@ int main(int argc, char **argv) {
     }
 
     digest_stdin(&opts);
-    if (opts.flags | (1 << 3)) {
+    if (opts.flags & (1 << 3)) {
         digest_string(&opts);
     }
     if (opts.args) {
