@@ -1,6 +1,8 @@
 .PHONY: all clean fclean debug re
 
 SRC := ft_ssl.c \
+		md5.c \
+		sha.c \
 		utils.c
 
 OBJ_DIR := obj/
