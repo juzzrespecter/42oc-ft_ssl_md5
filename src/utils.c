@@ -9,8 +9,8 @@ int ft_strncmp(const char * s1, const char * s2, size_t n) {
     return s1[i] - s2[i];
 }
 
-char * ft_strchr(const char * s, char c) {
-    while (*s++ != c) { }
+char * ft_strchr(const char * s, int c) {
+    while (*s && *s != c) { s++; }
     if (!*s) {
         return NULL;
     }
@@ -19,7 +19,7 @@ char * ft_strchr(const char * s, char c) {
 
 size_t ft_strlen(const char * s) {
     size_t c = 0;
-    while (s[c++]) {}
+    while (s[c]) { c++; }
     return c;
 }
 

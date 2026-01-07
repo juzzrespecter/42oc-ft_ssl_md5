@@ -10,15 +10,15 @@
 # define MODE_SHA256 1
 # define MODE_UNKNOWN -1
 
-# define WR_COMMAND_ERR(x) {\
+# define WR_COMMAND_ERR(x, y) {\
     write(STDERR_FILENO, "ft_ssl: ", 8);\
-    write(STDERR_FILENO, x, sizeof(x));\
+    write(STDERR_FILENO, x, y);\
     write(STDERR_FILENO, ": unknown command\n", 18);\
 }
 
-# define WR_FLAG_ERR(x) {\
+# define WR_FLAG_ERR(x, y) {\
     write(STDERR_FILENO, "ft_ssl: ", 8);\
-    write(STDERR_FILENO, x, sizeof(x));\
+    write(STDERR_FILENO, x, y);\
     write(STDERR_FILENO, ": invalid flag\n", 15);\
 }
 
@@ -31,7 +31,7 @@ typedef struct s_options {
 typedef void (*optfn)(char *, char * );
 
 int ft_strncmp(const char * , const char * , size_t);
-char * ft_strchr(const char *, char);
+char * ft_strchr(const char *, int);
 size_t ft_strlen(const char *);
 void ft_memset(void *, char, size_t);
 
